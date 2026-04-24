@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Ajar Interaktif | VERB | Kelas 7 | SMPN 5 Mori Atas Satu Atap</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF6EC;--warm:#F5ECD7;--brown:#3D2B1F;--brown2:#6B4226;
+  --orange:#E8621A;--orange2:#F5935A;--green:#2D6A4F;--green2:#52B788;
+  --blue:#1A4E8C;--blue2:#4F8DD4;--red:#C0392B;--gold:#D4A017;
+  --surface:#FFFBF5;--border:#E8D5B7;
+  --r:14px;--r-sm:8px;--shadow:0 4px 24px rgba(61,43,31,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--brown);min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',serif}
+
+/* ── NAV ── */
+nav{background:var(--brown);color:var(--cream);padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav-brand{padding:14px 0;font-family:'Fraunces',serif;font-size:17px;line-height:1.2}
+.nav-brand small{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;opacity:.65;font-weight:500;display:block}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{padding:18px 14px;font-size:12px;font-weight:700;cursor:pointer;opacity:.55;transition:.2s;border-bottom:3px solid transparent;white-space:nowrap;color:var(--cream);background:none;border-top:none;border-left:none;border-right:none;font-family:'Plus Jakarta Sans',sans-serif}
+.nav-tab.active,.nav-tab:hover{opacity:1;border-bottom-color:var(--orange2)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--brown) 0%,var(--brown2) 100%);color:var(--cream);padding:48px 24px 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:var(--orange);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:16px;letter-spacing:.05em;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,6vw,52px);font-weight:900;line-height:1.1;margin-bottom:10px}
+.hero h1 em{color:var(--orange2);font-style:italic}
+.hero p{font-size:15px;opacity:.8;max-width:520px;margin:0 auto 20px;line-height:1.6}
+.hero-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:600}
+
+/* ── SCREENS ── */
+.screen{display:none;max-width:860px;margin:0 auto;padding:32px 16px 60px}
+.screen.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.card-title{font-size:18px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-icon{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.icon-orange{background:#FEF0E6}
+.icon-green{background:#E8F5EE}
+.icon-blue{background:#E8F0FB}
+.icon-red{background:#FBEAE8}
+
+/* ── SECTION TITLE ── */
+.section-header{margin-bottom:24px}
+.section-header h2{font-size:26px;font-weight:900;color:var(--brown);margin-bottom:6px}
+.section-header p{color:var(--brown2);font-size:14px;opacity:.8}
+.divider{height:3px;width:48px;background:var(--orange);border-radius:99px;margin:10px 0 0}
+
+/* ── INFO BLOCKS ── */
+.info-block{background:var(--warm);border-left:4px solid var(--orange);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.7}
+.info-block strong{color:var(--brown2)}
+.info-block.green{border-left-color:var(--green2);background:#F0FAF4}
+.info-block.blue{border-left-color:var(--blue2);background:#EEF4FC}
+.info-block.red{border-left-color:var(--red);background:#FBF0EE}
+
+/* ── DEFINITION BOX ── */
+.def-box{background:linear-gradient(135deg,var(--brown) 0%,var(--brown2) 100%);color:var(--cream);border-radius:var(--r);padding:28px;text-align:center;margin-bottom:20px}
+.def-box h3{font-size:22px;font-weight:900;margin-bottom:8px;color:var(--orange2)}
+.def-box p{font-size:14px;line-height:1.8;opacity:.9}
+
+/* ── TABS inside card ── */
+.inner-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.inner-tab{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;color:var(--brown2)}
+.inner-tab.active{background:var(--orange);color:white;border-color:var(--orange)}
+.inner-tab:hover:not(.active){background:var(--warm)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── VERB TYPE GRID ── */
+.verb-type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.verb-type-card{border:1.5px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;transition:.2s;cursor:default}
+.verb-type-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow)}
+.vtc-icon{font-size:32px;margin-bottom:8px;display:block}
+.vtc-title{font-weight:800;font-size:13px;color:var(--brown);margin-bottom:4px}
+.vtc-desc{font-size:11px;color:var(--brown2);line-height:1.5}
+
+/* ── CONJUGATION TABLE ── */
+.conj-table{width:100%;border-collapse:collapse;font-size:13px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.conj-table th{background:var(--brown);color:var(--cream);padding:10px 14px;text-align:left;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.conj-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.conj-table tr:last-child td{border-bottom:none}
+.conj-table tr:nth-child(even) td{background:var(--warm)}
+.conj-table .highlight{color:var(--orange);font-weight:700}
+.conj-table .verb-form{background:var(--orange);color:white;padding:2px 8px;border-radius:99px;font-weight:700;font-size:12px}
+
+/* ── IRREGULAR TABLE ── */
+.irreg-table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.irreg-table th{background:var(--green);color:white;padding:10px 14px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.irreg-table td{padding:9px 14px;border-bottom:1px solid var(--border)}
+.irreg-table tr:last-child td{border-bottom:none}
+.irreg-table tr:nth-child(even) td{background:#F0FAF4}
+.irreg-table .v1{font-weight:800;color:var(--brown)}
+.irreg-table .v2{color:var(--green);font-weight:700}
+.irreg-table .v3{color:var(--blue2);font-weight:700}
+.irreg-table .vn{color:var(--brown2)}
+.irreg-table .meaning{color:var(--brown2);font-size:12px;font-style:italic}
+
+/* ── EXAMPLE SENTENCE ── */
+.example-card{background:var(--warm);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
+.example-card .en{font-size:15px;font-weight:700;color:var(--brown);margin-bottom:4px}
+.example-card .id{font-size:13px;color:var(--brown2);font-style:italic}
+.example-card .label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--orange);margin-bottom:6px}
+
+/* ── ACTIVITY (interaktif) ── */
+.activity-banner{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);color:white;border-radius:var(--r);padding:18px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.activity-banner .ab-icon{font-size:36px;flex-shrink:0}
+.activity-banner h3{font-size:16px;font-weight:800;margin-bottom:3px}
+.activity-banner p{font-size:12px;opacity:.9}
+
+/* ── QUIZ ── */
+.quiz-wrap{margin-bottom:20px}
+.quiz-q{font-size:16px;font-weight:700;margin-bottom:14px;color:var(--brown);line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.quiz-opt{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;color:var(--brown);text-align:left}
+.quiz-opt:hover:not(:disabled){border-color:var(--orange);background:var(--warm)}
+.quiz-opt.correct{border-color:var(--green2);background:#E8F5EE;color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:#FBEAE8;color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{font-size:13px;padding:10px 14px;border-radius:var(--r-sm);margin-bottom:12px;display:none;line-height:1.6}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#E8F5EE;color:var(--green);border:1px solid var(--green2)}
+.quiz-feedback.bad{background:#FBEAE8;color:var(--red);border:1px solid var(--red)}
+.quiz-next{background:var(--orange);color:white;border:none;border-radius:var(--r-sm);padding:10px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:none;transition:.15s}
+.quiz-next.show{display:inline-block}
+.quiz-next:hover{background:var(--orange2)}
+.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.qp-bar{flex:1;height:8px;background:var(--warm);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.qp-fill{height:100%;background:var(--orange);border-radius:99px;transition:.4s}
+.qp-label{font-size:12px;font-weight:700;color:var(--brown2);white-space:nowrap}
+.score-display{font-size:13px;font-weight:700;color:var(--green);background:#E8F5EE;border:1px solid var(--green2);border-radius:99px;padding:4px 12px}
+
+/* ── RESULT ── */
+.result-box{text-align:center;padding:32px 20px}
+.result-box .rt{font-size:64px;display:block;margin-bottom:12px}
+.result-box h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.result-box p{color:var(--brown2);font-size:14px;margin-bottom:20px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.rs{background:var(--warm);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 8px;text-align:center}
+.rs-val{font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:var(--orange);display:block}
+.rs-lbl{font-size:11px;color:var(--brown2);font-weight:700;text-transform:uppercase}
+.retry-btn{background:var(--brown);color:var(--cream);border:none;border-radius:var(--r-sm);padding:12px 28px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.retry-btn:hover{background:var(--brown2)}
+
+/* ── DRAG DROP ACTIVITY ── */
+.drag-area{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px;background:var(--warm);border:2px dashed var(--border);border-radius:var(--r-sm);padding:10px}
+.word-chip{background:var(--brown);color:var(--cream);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;cursor:grab;user-select:none;transition:.15s}
+.word-chip:active{cursor:grabbing;transform:scale(1.05)}
+.drop-zone{min-height:44px;background:var(--warm);border:2px dashed var(--orange);border-radius:var(--r-sm);padding:10px;flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.drop-zone.drag-over{background:#FEF0E6;border-color:var(--orange2)}
+.sentence-slots{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:15px;font-weight:600}
+.slot{display:inline-block;min-width:80px;border-bottom:3px solid var(--orange);padding:2px 8px;color:var(--orange);font-weight:800;text-align:center}
+
+/* ── FILL BLANK ── */
+.fill-input{border:2px solid var(--border);border-radius:var(--r-sm);padding:8px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--brown);background:var(--surface);outline:none;width:100%;margin-bottom:10px;transition:.15s}
+.fill-input:focus{border-color:var(--orange)}
+.fill-input.correct{border-color:var(--green2);background:#E8F5EE;color:var(--green)}
+.fill-input.wrong{border-color:var(--red);background:#FBEAE8;color:var(--red)}
+.check-btn{background:var(--blue);color:white;border:none;border-radius:var(--r-sm);padding:9px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;margin-right:8px}
+.check-btn:hover{background:var(--blue2)}
+
+/* ── TIMELINE / STEPS ── */
+.steps{position:relative;padding-left:32px}
+.steps::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--border)}
+.step{position:relative;margin-bottom:20px}
+.step-dot{position:absolute;left:-32px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:white;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step-title{font-size:14px;font-weight:800;color:var(--brown);margin-bottom:4px}
+.step-body{font-size:13px;color:var(--brown2);line-height:1.7}
+
+/* ── PILL TAGS ── */
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;margin:2px}
+.pill-orange{background:#FEF0E6;color:var(--orange)}
+.pill-green{background:#E8F5EE;color:var(--green)}
+.pill-blue{background:#EEF4FC;color:var(--blue)}
+.pill-red{background:#FBEAE8;color:var(--red)}
+.pill-gold{background:#FEF8E6;color:var(--gold)}
+
+/* ── TEACHER NOTE ── */
+.teacher-note{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);color:white;border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.teacher-note h4{font-family:'Fraunces',serif;font-size:16px;margin-bottom:6px;color:#A8D0FF}
+.teacher-note p,.teacher-note li{font-size:13px;line-height:1.7;opacity:.95}
+.teacher-note ul{padding-left:18px;margin-top:6px}
+
+/* ── MATCHING ── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;text-align:center}
+.match-item:hover{border-color:var(--orange)}
+.match-item.selected{border-color:var(--orange);background:var(--orange);color:white}
+.match-item.matched{border-color:var(--green2);background:#E8F5EE;color:var(--green);cursor:default}
+.match-item.wrong-match{border-color:var(--red);background:#FBEAE8;color:var(--red)}
+
+/* ── ACCORDION ── */
+.accordion{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.accordion-header{padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--warm);transition:.15s}
+.accordion-header:hover{background:var(--border)}
+.accordion-header .arrow{transition:transform .2s;font-size:12px}
+.accordion-header.open .arrow{transform:rotate(180deg)}
+.accordion-body{display:none;padding:14px 16px;font-size:13px;line-height:1.7;color:var(--brown2)}
+.accordion-body.open{display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .quiz-opts{grid-template-columns:1fr}
+  .verb-type-grid{grid-template-columns:1fr 1fr}
+  .nav-tabs{gap:0}
+  .nav-tab{padding:18px 10px;font-size:11px}
+  .match-grid{grid-template-columns:1fr}
+  .result-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    📖 Modul Ajar Interaktif
+    <small>SMPN 5 Mori Atas Satu Atap • Kelas 7</small>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('materi')">📚 Materi</button>
+    <button class="nav-tab" onclick="switchTab('latihan')">✏️ Latihan</button>
+    <button class="nav-tab" onclick="switchTab('evaluasi')">📝 Evaluasi</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Bahasa Inggris • Kelas 7</div>
+  <h1>Mengenal <em>Verb</em><br>dalam Bahasa Inggris</h1>
+  <p>Modul ajar interaktif yang dirancang untuk membuat belajar grammar menjadi menyenangkan dan mudah dipahami</p>
+  <div class="hero-meta">
+    <div class="hero-chip">👨‍🏫 Wawan Arman P.</div>
+    <div class="hero-chip">🏫 SMPN 5 Mori Atas</div>
+    <div class="hero-chip">⏱ 3 × 40 menit</div>
+    <div class="hero-chip">🎯 Kelas 7 SMP</div>
+  </div>
+</div>
+
+<!-- ===================== MATERI ===================== -->
+<div class="screen active" id="screen-materi">
+
+  <!-- Kompetensi -->
+  <div style="max-width:860px;margin:0 auto;padding:32px 16px 0">
+    <div class="section-header">
+      <h2>Informasi Modul</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px">
+      <div class="card" style="margin:0;padding:16px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--brown2);margin-bottom:6px">🎯 Tujuan Pembelajaran</div>
+        <div style="font-size:13px;line-height:1.7;color:var(--brown)">Peserta didik mampu mengenal, memahami, dan menggunakan verb (kata kerja) dalam kalimat bahasa Inggris secara tepat.</div>
+      </div>
+      <div class="card" style="margin:0;padding:16px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--brown2);margin-bottom:6px">📌 Capaian</div>
+        <div style="font-size:13px;line-height:1.7">• Mengidentifikasi verb<br>• Membedakan jenis verb<br>• Menggunakan verb dalam kalimat<br>• Menghafal irregular verb</div>
+      </div>
+      <div class="card" style="margin:0;padding:16px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--brown2);margin-bottom:6px">🛠️ Model & Metode</div>
+        <div style="font-size:13px;line-height:1.7">Discovery Learning, Game-Based, Diskusi Kelompok, Think-Pair-Share, Cooperative Learning</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:0 16px 60px">
+
+    <!-- 1. Definisi -->
+    <div class="section-header">
+      <h2>1. Apa itu Verb?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="def-box">
+      <h3>VERB = Kata Kerja</h3>
+      <p>Verb adalah kata yang menyatakan <strong>tindakan, kejadian, atau keadaan</strong> dalam suatu kalimat.<br>
+      Verb adalah <em>nyawa</em> dari sebuah kalimat — tanpa verb, kalimat tidak lengkap!</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-orange">🌟</div>Mengapa Verb Penting?</div>
+      <div class="steps">
+        <div class="step"><div class="step-dot">1</div><div class="step-title">Verb membentuk makna kalimat</div><div class="step-body">Tanpa verb, kalimat tidak memiliki arti yang lengkap. Contoh: <em>"Saya ___ ke sekolah"</em> — kamu butuh verb (go) untuk melengkapinya!</div></div>
+        <div class="step"><div class="step-dot">2</div><div class="step-title">Verb menunjukkan waktu</div><div class="step-body">Bentuk verb berubah sesuai waktu: sekarang, lampau, atau akan datang. <strong>run → ran → will run</strong></div></div>
+        <div class="step"><div class="step-dot">3</div><div class="step-title">Verb ada di setiap kalimat</div><div class="step-body">Setiap kalimat bahasa Inggris yang benar <em>wajib</em> memiliki minimal satu verb.</div></div>
+      </div>
+    </div>
+
+    <!-- Aktivitas pembuka -->
+    <div class="activity-banner">
+      <div class="ab-icon">🎮</div>
+      <div>
+        <h3>Aktivitas Pembuka: "Action vs No Action"</h3>
+        <p>Guru membacakan kata-kata. Jika kata kerja → siswa berdiri. Jika bukan → tetap duduk. Siapa yang salah duduk/berdiri, tampil ke depan!</p>
+      </div>
+    </div>
+
+    <!-- 2. Jenis Verb -->
+    <div class="section-header">
+      <h2>2. Jenis-Jenis Verb</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="verb-type-grid">
+      <div class="verb-type-card">
+        <span class="vtc-icon">💪</span>
+        <div class="vtc-title">Action Verb</div>
+        <div class="vtc-desc">Menyatakan tindakan fisik atau mental yang dilakukan subjek</div>
+        <div style="margin-top:8px"><span class="pill pill-orange">run</span><span class="pill pill-orange">eat</span><span class="pill pill-orange">think</span><span class="pill pill-orange">write</span></div>
+      </div>
+      <div class="verb-type-card">
+        <span class="vtc-icon">🔗</span>
+        <div class="vtc-title">Linking Verb</div>
+        <div class="vtc-desc">Menghubungkan subjek dengan deskripsinya, bukan tindakan</div>
+        <div style="margin-top:8px"><span class="pill pill-green">is</span><span class="pill pill-green">am</span><span class="pill pill-green">are</span><span class="pill pill-green">seems</span></div>
+      </div>
+      <div class="verb-type-card">
+        <span class="vtc-icon">🤝</span>
+        <div class="vtc-title">Auxiliary Verb</div>
+        <div class="vtc-desc">Kata kerja bantu yang mendampingi main verb</div>
+        <div style="margin-top:8px"><span class="pill pill-blue">do</span><span class="pill pill-blue">will</span><span class="pill pill-blue">have</span><span class="pill pill-blue">can</span></div>
+      </div>
+      <div class="verb-type-card">
+        <span class="vtc-icon">🔄</span>
+        <div class="vtc-title">Modal Verb</div>
+        <div class="vtc-desc">Menyatakan kemungkinan, kemampuan, izin, atau kewajiban</div>
+        <div style="margin-top:8px"><span class="pill pill-red">must</span><span class="pill pill-red">should</span><span class="pill pill-red">may</span><span class="pill pill-red">could</span></div>
+      </div>
+      <div class="verb-type-card">
+        <span class="vtc-icon">🎯</span>
+        <div class="vtc-title">Transitive Verb</div>
+        <div class="vtc-desc">Membutuhkan objek untuk melengkapi maknanya</div>
+        <div style="margin-top:8px"><span class="pill pill-gold">She reads <em>a book</em></span></div>
+      </div>
+      <div class="verb-type-card">
+        <span class="vtc-icon">🚀</span>
+        <div class="vtc-title">Intransitive Verb</div>
+        <div class="vtc-desc">Tidak membutuhkan objek, sudah bermakna sendiri</div>
+        <div style="margin-top:8px"><span class="pill pill-gold">He runs.</span><span class="pill pill-gold">She sleeps.</span></div>
+      </div>
+    </div>
+
+    <!-- Contoh per jenis -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-green">📋</div>Contoh Kalimat per Jenis Verb</div>
+      <div class="inner-tabs">
+        <button class="inner-tab active" onclick="switchInner('jenis','action')">Action</button>
+        <button class="inner-tab" onclick="switchInner('jenis','linking')">Linking</button>
+        <button class="inner-tab" onclick="switchInner('jenis','auxiliary')">Auxiliary</button>
+        <button class="inner-tab" onclick="switchInner('jenis','modal')">Modal</button>
+      </div>
+      <div class="tab-panel active" id="jenis-action">
+        <div class="example-card"><div class="label">Action Verb</div><div class="en">I <span style="color:var(--orange);font-weight:800">eat</span> rice every day.</div><div class="id">Saya makan nasi setiap hari.</div></div>
+        <div class="example-card"><div class="en">She <span style="color:var(--orange);font-weight:800">runs</span> to school.</div><div class="id">Dia berlari ke sekolah.</div></div>
+        <div class="example-card"><div class="en">They <span style="color:var(--orange);font-weight:800">play</span> football every evening.</div><div class="id">Mereka bermain sepak bola setiap sore.</div></div>
+        <div class="example-card"><div class="en">He <span style="color:var(--orange);font-weight:800">thinks</span> about the answer.</div><div class="id">Dia memikirkan jawabannya.</div></div>
+      </div>
+      <div class="tab-panel" id="jenis-linking">
+        <div class="example-card"><div class="label">Linking Verb</div><div class="en">I <span style="color:var(--orange);font-weight:800">am</span> a student.</div><div class="id">Saya adalah seorang pelajar.</div></div>
+        <div class="example-card"><div class="en">She <span style="color:var(--orange);font-weight:800">is</span> beautiful.</div><div class="id">Dia cantik.</div></div>
+        <div class="example-card"><div class="en">They <span style="color:var(--orange);font-weight:800">are</span> happy.</div><div class="id">Mereka bahagia.</div></div>
+        <div class="example-card"><div class="en">The food <span style="color:var(--orange);font-weight:800">smells</span> good.</div><div class="id">Makanannya berbau harum.</div></div>
+      </div>
+      <div class="tab-panel" id="jenis-auxiliary">
+        <div class="example-card"><div class="label">Auxiliary Verb</div><div class="en">She <span style="color:var(--orange);font-weight:800">does</span> not eat meat.</div><div class="id">Dia tidak makan daging.</div></div>
+        <div class="example-card"><div class="en">I <span style="color:var(--orange);font-weight:800">have</span> finished my homework.</div><div class="id">Saya sudah menyelesaikan PR saya.</div></div>
+        <div class="example-card"><div class="en">He <span style="color:var(--orange);font-weight:800">will</span> come tomorrow.</div><div class="id">Dia akan datang besok.</div></div>
+      </div>
+      <div class="tab-panel" id="jenis-modal">
+        <div class="example-card"><div class="label">Modal Verb</div><div class="en">You <span style="color:var(--orange);font-weight:800">must</span> study hard.</div><div class="id">Kamu harus belajar dengan giat.</div></div>
+        <div class="example-card"><div class="en">She <span style="color:var(--orange);font-weight:800">can</span> speak English well.</div><div class="id">Dia bisa berbicara bahasa Inggris dengan baik.</div></div>
+        <div class="example-card"><div class="en">May I <span style="color:var(--orange);font-weight:800">go</span> to the toilet?</div><div class="id">Bolehkah saya ke kamar mandi?</div></div>
+      </div>
+    </div>
+
+    <!-- 3. Regular vs Irregular -->
+    <div class="section-header" style="margin-top:8px">
+      <h2>3. Regular vs Irregular Verb</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+      <div class="card" style="margin:0;border-top:3px solid var(--orange)">
+        <div class="card-title" style="color:var(--orange)"><div class="card-icon icon-orange">📏</div>Regular Verb</div>
+        <div class="info-block" style="font-size:13px">Verb yang membentuk Past Tense (V2) dan Past Participle (V3) dengan <strong>menambahkan -ed</strong> di akhir.</div>
+        <div class="conj-table" style="border-radius:var(--r-sm);overflow:hidden;font-size:12px">
+          <table style="width:100%;border-collapse:collapse">
+            <tr style="background:var(--brown);color:var(--cream)"><th style="padding:8px 10px">V1 (Base)</th><th style="padding:8px 10px">V2 (Past)</th><th style="padding:8px 10px">V3 (Past Part.)</th></tr>
+            <tr><td style="padding:7px 10px">play</td><td style="padding:7px 10px;color:var(--orange);font-weight:700">play<strong>ed</strong></td><td style="padding:7px 10px;color:var(--blue);font-weight:700">play<strong>ed</strong></td></tr>
+            <tr style="background:var(--warm)"><td style="padding:7px 10px">walk</td><td style="padding:7px 10px;color:var(--orange);font-weight:700">walk<strong>ed</strong></td><td style="padding:7px 10px;color:var(--blue);font-weight:700">walk<strong>ed</strong></td></tr>
+            <tr><td style="padding:7px 10px">study</td><td style="padding:7px 10px;color:var(--orange);font-weight:700">stud<strong>ied</strong></td><td style="padding:7px 10px;color:var(--blue);font-weight:700">stud<strong>ied</strong></td></tr>
+            <tr style="background:var(--warm)"><td style="padding:7px 10px">watch</td><td style="padding:7px 10px;color:var(--orange);font-weight:700">watch<strong>ed</strong></td><td style="padding:7px 10px;color:var(--blue);font-weight:700">watch<strong>ed</strong></td></tr>
+            <tr><td style="padding:7px 10px">clean</td><td style="padding:7px 10px;color:var(--orange);font-weight:700">clean<strong>ed</strong></td><td style="padding:7px 10px;color:var(--blue);font-weight:700">clean<strong>ed</strong></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="margin:0;border-top:3px solid var(--green)">
+        <div class="card-title" style="color:var(--green)"><div class="card-icon icon-green">🔀</div>Irregular Verb</div>
+        <div class="info-block green" style="font-size:13px">Verb yang bentuk V2 dan V3-nya <strong>berubah tidak beraturan</strong> — harus dihafal satu per satu!</div>
+        <div style="font-size:12px">
+          <table style="width:100%;border-collapse:collapse">
+            <tr style="background:var(--green);color:white"><th style="padding:8px 10px">V1</th><th style="padding:8px 10px">V2</th><th style="padding:8px 10px">V3</th></tr>
+            <tr><td style="padding:7px 10px">go</td><td style="padding:7px 10px;color:var(--green);font-weight:700">went</td><td style="padding:7px 10px;color:var(--blue);font-weight:700">gone</td></tr>
+            <tr style="background:#F0FAF4"><td style="padding:7px 10px">eat</td><td style="padding:7px 10px;color:var(--green);font-weight:700">ate</td><td style="padding:7px 10px;color:var(--blue);font-weight:700">eaten</td></tr>
+            <tr><td style="padding:7px 10px">write</td><td style="padding:7px 10px;color:var(--green);font-weight:700">wrote</td><td style="padding:7px 10px;color:var(--blue);font-weight:700">written</td></tr>
+            <tr style="background:#F0FAF4"><td style="padding:7px 10px">come</td><td style="padding:7px 10px;color:var(--green);font-weight:700">came</td><td style="padding:7px 10px;color:var(--blue);font-weight:700">come</td></tr>
+            <tr><td style="padding:7px 10px">see</td><td style="padding:7px 10px;color:var(--green);font-weight:700">saw</td><td style="padding:7px 10px;color:var(--blue);font-weight:700">seen</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Irregular Lengkap -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-green">📖</div>50 Irregular Verb yang Wajib Diketahui</div>
+      <div class="info-block green">Hafal minimal <strong>10 kata per minggu</strong>! Gunakan kartu flash atau nyanyikan dengan lagu untuk memudahkan hafalan.</div>
+      <div style="overflow-x:auto">
+        <table class="irreg-table">
+          <tr><th>V1 (Base Form)</th><th>V2 (Past Simple)</th><th>V3 (Past Participle)</th><th>Arti</th></tr>
+          <tr><td class="v1">be</td><td class="v2">was/were</td><td class="v3">been</td><td class="meaning">adalah/menjadi</td></tr>
+          <tr><td class="v1">become</td><td class="v2">became</td><td class="v3">become</td><td class="meaning">menjadi</td></tr>
+          <tr><td class="v1">begin</td><td class="v2">began</td><td class="v3">begun</td><td class="meaning">mulai</td></tr>
+          <tr><td class="v1">break</td><td class="v2">broke</td><td class="v3">broken</td><td class="meaning">memecahkan</td></tr>
+          <tr><td class="v1">bring</td><td class="v2">brought</td><td class="v3">brought</td><td class="meaning">membawa</td></tr>
+          <tr><td class="v1">build</td><td class="v2">built</td><td class="v3">built</td><td class="meaning">membangun</td></tr>
+          <tr><td class="v1">buy</td><td class="v2">bought</td><td class="v3">bought</td><td class="meaning">membeli</td></tr>
+          <tr><td class="v1">catch</td><td class="v2">caught</td><td class="v3">caught</td><td class="meaning">menangkap</td></tr>
+          <tr><td class="v1">choose</td><td class="v2">chose</td><td class="v3">chosen</td><td class="meaning">memilih</td></tr>
+          <tr><td class="v1">come</td><td class="v2">came</td><td class="v3">come</td><td class="meaning">datang</td></tr>
+          <tr><td class="v1">do</td><td class="v2">did</td><td class="v3">done</td><td class="meaning">melakukan</td></tr>
+          <tr><td class="v1">draw</td><td class="v2">drew</td><td class="v3">drawn</td><td class="meaning">menggambar</td></tr>
+          <tr><td class="v1">drink</td><td class="v2">drank</td><td class="v3">drunk</td><td class="meaning">minum</td></tr>
+          <tr><td class="v1">drive</td><td class="v2">drove</td><td class="v3">driven</td><td class="meaning">mengemudi</td></tr>
+          <tr><td class="v1">eat</td><td class="v2">ate</td><td class="v3">eaten</td><td class="meaning">makan</td></tr>
+          <tr><td class="v1">fall</td><td class="v2">fell</td><td class="v3">fallen</td><td class="meaning">jatuh</td></tr>
+          <tr><td class="v1">feel</td><td class="v2">felt</td><td class="v3">felt</td><td class="meaning">merasa</td></tr>
+          <tr><td class="v1">find</td><td class="v2">found</td><td class="v3">found</td><td class="meaning">menemukan</td></tr>
+          <tr><td class="v1">fly</td><td class="v2">flew</td><td class="v3">flown</td><td class="meaning">terbang</td></tr>
+          <tr><td class="v1">forget</td><td class="v2">forgot</td><td class="v3">forgotten</td><td class="meaning">lupa</td></tr>
+          <tr><td class="v1">get</td><td class="v2">got</td><td class="v3">gotten/got</td><td class="meaning">mendapat</td></tr>
+          <tr><td class="v1">give</td><td class="v2">gave</td><td class="v3">given</td><td class="meaning">memberi</td></tr>
+          <tr><td class="v1">go</td><td class="v2">went</td><td class="v3">gone</td><td class="meaning">pergi</td></tr>
+          <tr><td class="v1">grow</td><td class="v2">grew</td><td class="v3">grown</td><td class="meaning">tumbuh</td></tr>
+          <tr><td class="v1">have</td><td class="v2">had</td><td class="v3">had</td><td class="meaning">memiliki</td></tr>
+          <tr><td class="v1">hear</td><td class="v2">heard</td><td class="v3">heard</td><td class="meaning">mendengar</td></tr>
+          <tr><td class="v1">hold</td><td class="v2">held</td><td class="v3">held</td><td class="meaning">memegang</td></tr>
+          <tr><td class="v1">keep</td><td class="v2">kept</td><td class="v3">kept</td><td class="meaning">menyimpan</td></tr>
+          <tr><td class="v1">know</td><td class="v2">knew</td><td class="v3">known</td><td class="meaning">mengetahui</td></tr>
+          <tr><td class="v1">leave</td><td class="v2">left</td><td class="v3">left</td><td class="meaning">meninggalkan</td></tr>
+          <tr><td class="v1">lose</td><td class="v2">lost</td><td class="v3">lost</td><td class="meaning">kehilangan</td></tr>
+          <tr><td class="v1">make</td><td class="v2">made</td><td class="v3">made</td><td class="meaning">membuat</td></tr>
+          <tr><td class="v1">meet</td><td class="v2">met</td><td class="v3">met</td><td class="meaning">bertemu</td></tr>
+          <tr><td class="v1">pay</td><td class="v2">paid</td><td class="v3">paid</td><td class="meaning">membayar</td></tr>
+          <tr><td class="v1">put</td><td class="v2">put</td><td class="v3">put</td><td class="meaning">meletakkan</td></tr>
+          <tr><td class="v1">read</td><td class="v2">read</td><td class="v3">read</td><td class="meaning">membaca</td></tr>
+          <tr><td class="v1">ride</td><td class="v2">rode</td><td class="v3">ridden</td><td class="meaning">mengendarai</td></tr>
+          <tr><td class="v1">run</td><td class="v2">ran</td><td class="v3">run</td><td class="meaning">berlari</td></tr>
+          <tr><td class="v1">say</td><td class="v2">said</td><td class="v3">said</td><td class="meaning">berkata</td></tr>
+          <tr><td class="v1">see</td><td class="v2">saw</td><td class="v3">seen</td><td class="meaning">melihat</td></tr>
+          <tr><td class="v1">sell</td><td class="v2">sold</td><td class="v3">sold</td><td class="meaning">menjual</td></tr>
+          <tr><td class="v1">send</td><td class="v2">sent</td><td class="v3">sent</td><td class="meaning">mengirim</td></tr>
+          <tr><td class="v1">sing</td><td class="v2">sang</td><td class="v3">sung</td><td class="meaning">bernyanyi</td></tr>
+          <tr><td class="v1">sit</td><td class="v2">sat</td><td class="v3">sat</td><td class="meaning">duduk</td></tr>
+          <tr><td class="v1">sleep</td><td class="v2">slept</td><td class="v3">slept</td><td class="meaning">tidur</td></tr>
+          <tr><td class="v1">speak</td><td class="v2">spoke</td><td class="v3">spoken</td><td class="meaning">berbicara</td></tr>
+          <tr><td class="v1">stand</td><td class="v2">stood</td><td class="v3">stood</td><td class="meaning">berdiri</td></tr>
+          <tr><td class="v1">take</td><td class="v2">took</td><td class="v3">taken</td><td class="meaning">mengambil</td></tr>
+          <tr><td class="v1">teach</td><td class="v2">taught</td><td class="v3">taught</td><td class="meaning">mengajar</td></tr>
+          <tr><td class="v1">tell</td><td class="v2">told</td><td class="v3">told</td><td class="meaning">memberitahu</td></tr>
+          <tr><td class="v1">think</td><td class="v2">thought</td><td class="v3">thought</td><td class="meaning">berpikir</td></tr>
+          <tr><td class="v1">throw</td><td class="v2">threw</td><td class="v3">thrown</td><td class="meaning">melempar</td></tr>
+          <tr><td class="v1">understand</td><td class="v2">understood</td><td class="v3">understood</td><td class="meaning">memahami</td></tr>
+          <tr><td class="v1">wake</td><td class="v2">woke</td><td class="v3">woken</td><td class="meaning">bangun</td></tr>
+          <tr><td class="v1">wear</td><td class="v2">wore</td><td class="v3">worn</td><td class="meaning">memakai</td></tr>
+          <tr><td class="v1">win</td><td class="v2">won</td><td class="v3">won</td><td class="meaning">menang</td></tr>
+          <tr><td class="v1">write</td><td class="v2">wrote</td><td class="v3">written</td><td class="meaning">menulis</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Verb Forms -->
+    <div class="section-header" style="margin-top:8px">
+      <h2>4. Bentuk-Bentuk Verb</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-blue">🔤</div>5 Bentuk Dasar Verb (5 Forms of Verb)</div>
+      <table class="conj-table">
+        <tr><th>Form</th><th>Nama</th><th>Contoh: "go"</th><th>Penggunaan</th></tr>
+        <tr><td><span class="verb-form">V1</span></td><td>Base Form</td><td class="highlight">go</td><td>Present simple, setelah modal</td></tr>
+        <tr><td><span class="verb-form">V1+s/es</span></td><td>3rd Person Singular</td><td class="highlight">goes</td><td>He/She/It + present</td></tr>
+        <tr><td><span class="verb-form">V2</span></td><td>Past Simple</td><td class="highlight">went</td><td>Kejadian lampau</td></tr>
+        <tr><td><span class="verb-form">V3</span></td><td>Past Participle</td><td class="highlight">gone</td><td>Perfect tense, passive</td></tr>
+        <tr><td><span class="verb-form">V-ing</span></td><td>Present Participle</td><td class="highlight">going</td><td>Continuous tense, gerund</td></tr>
+      </table>
+    </div>
+
+    <!-- 5. Subject-Verb Agreement -->
+    <div class="section-header" style="margin-top:8px">
+      <h2>5. Subject-Verb Agreement</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-orange">⚖️</div>Aturan Kesesuaian Subjek dan Verb</div>
+      <div class="info-block"><strong>Aturan utama:</strong> Jika subjek tunggal (he/she/it), tambahkan <strong>-s</strong> atau <strong>-es</strong> pada verb di present tense.</div>
+      <table class="conj-table">
+        <tr><th>Subjek</th><th>Verb: "play"</th><th>Contoh Kalimat</th></tr>
+        <tr><td>I</td><td class="highlight">play</td><td>I play football.</td></tr>
+        <tr><td>You</td><td class="highlight">play</td><td>You play guitar.</td></tr>
+        <tr><td>He / She / It</td><td class="highlight">play<strong>s</strong></td><td>She plays piano.</td></tr>
+        <tr><td>We</td><td class="highlight">play</td><td>We play together.</td></tr>
+        <tr><td>They</td><td class="highlight">play</td><td>They play basketball.</td></tr>
+      </table>
+      <div class="info-block" style="margin-top:14px"><strong>Aturan penambahan -s/-es:</strong><br>
+      • Verb biasa → tambah <strong>-s</strong>: eat → eat<strong>s</strong>, run → run<strong>s</strong><br>
+      • Berakhiran -s, -sh, -ch, -x, -o → tambah <strong>-es</strong>: go → go<strong>es</strong>, watch → watch<strong>es</strong><br>
+      • Berakhiran konsonan + y → ganti y dengan <strong>-ies</strong>: study → stud<strong>ies</strong></div>
+    </div>
+
+    <!-- Catatan Guru -->
+    <div class="teacher-note">
+      <h4>📋 Catatan untuk Guru — Aktivitas Kelas</h4>
+      <ul>
+        <li><strong>Pertemuan 1:</strong> Pengertian verb + jenis-jenis. Gunakan Aktivitas "Verb Sorting" — siswa mengelompokkan kata ke kartu jenis verb.</li>
+        <li><strong>Pertemuan 2:</strong> Regular vs Irregular. Game "V1-V2-V3 Relay" — tim berlomba melengkapi tabel irregular verb di papan.</li>
+        <li><strong>Pertemuan 3:</strong> Subject-Verb Agreement + Evaluasi. Kuis interaktif berkelompok, lalu evaluasi individu.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== LATIHAN ===================== -->
+<div class="screen" id="screen-latihan">
+  <div style="max-width:860px;margin:0 auto;padding:32px 16px 60px">
+
+    <div class="section-header">
+      <h2>Latihan Interaktif</h2>
+      <p>Uji pemahaman kamu dengan berbagai jenis soal latihan!</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Latihan 1: Mengidentifikasi -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-orange">🎯</div>Latihan 1: Identifikasi Verb</div>
+      <div class="activity-banner" style="margin-bottom:16px;padding:14px 16px">
+        <div class="ab-icon" style="font-size:24px">👥</div>
+        <div><h3 style="font-size:13px">Think-Pair-Share</h3><p>Jawab sendiri → diskusi berpasangan → share ke kelas!</p></div>
+      </div>
+      <p style="font-size:14px;margin-bottom:14px;color:var(--brown2)">Pilih kata yang merupakan <strong>VERB</strong> dari pilihan berikut:</p>
+      <div id="lat1-wrap"></div>
+    </div>
+
+    <!-- Latihan 2: Isi Bentuk Verb -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-green">✏️</div>Latihan 2: Lengkapi Bentuk Verb</div>
+      <p style="font-size:13px;color:var(--brown2);margin-bottom:16px">Tulis bentuk verb yang benar di kotak berikut!</p>
+      <div id="lat2-wrap"></div>
+    </div>
+
+    <!-- Latihan 3: Matching (Pasangkan) -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-blue">🔗</div>Latihan 3: Pasangkan V1 → V2 (Irregular Verb)</div>
+      <p style="font-size:13px;color:var(--brown2);margin-bottom:16px">Klik V1, lalu klik V2 yang tepat! <span id="match-score-display"></span></p>
+      <div class="match-grid">
+        <div class="match-col" id="match-left"></div>
+        <div class="match-col" id="match-right"></div>
+      </div>
+      <div id="match-feedback" style="font-size:14px;font-weight:700;margin-top:8px"></div>
+      <button onclick="resetMatch()" style="margin-top:10px;background:var(--brown2);color:white;border:none;border-radius:var(--r-sm);padding:8px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer">🔄 Reset</button>
+    </div>
+
+    <!-- Latihan 4: Fill in the blank kalimat -->
+    <div class="card">
+      <div class="card-title"><div class="card-icon icon-red">📝</div>Latihan 4: Isi Verb yang Tepat</div>
+      <p style="font-size:13px;color:var(--brown2);margin-bottom:16px">Pilih verb yang paling tepat untuk melengkapi kalimat!</p>
+      <div id="lat4-wrap"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== EVALUASI ===================== -->
+<div class="screen" id="screen-evaluasi">
+  <div style="max-width:860px;margin:0 auto;padding:32px 16px 60px">
+    <div class="section-header">
+      <h2>Evaluasi Akhir</h2>
+      <p>25 soal pilihan ganda — kerjakan secara mandiri!</p>
+      <div class="divider"></div>
+    </div>
+    <div class="teacher-note" style="margin-bottom:20px">
+      <h4>📋 Petunjuk Evaluasi</h4>
+      <p>• Total soal: 25 soal pilihan ganda (A/B/C/D)<br>
+      • Waktu: 30 menit<br>
+      • Nilai: Setiap jawaban benar = 4 poin (total 100)<br>
+      • Kerjakan secara mandiri dan jujur!</p>
+    </div>
+    <div class="card" id="quiz-container">
+      <div class="quiz-progress">
+        <div class="qp-bar"><div class="qp-fill" id="qp-fill" style="width:0%"></div></div>
+        <div class="qp-label"><span id="q-num">1</span>/25</div>
+        <div class="score-display">Skor: <span id="score-live">0</span></div>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function switchTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function switchInner(group, panel) {
+  document.querySelectorAll('#jenis-' + ['action','linking','auxiliary','modal'].join(',#jenis-')).forEach(p => {});
+  const panels = document.querySelectorAll('[id^="' + group + '-"]');
+  panels.forEach(p => p.classList.remove('active'));
+  document.getElementById(group + '-' + panel).classList.add('active');
+  const tabs = event.target.parentElement.querySelectorAll('.inner-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ── LATIHAN 1: Identifikasi Verb ──
+const lat1Questions = [
+  { words: ['beautiful', 'run', 'quickly', 'table', 'sleep'], verbs: ['run', 'sleep'], q: 'Pilih SEMUA kata kerja (verb) dari daftar ini:' },
+  { words: ['happy', 'write', 'book', 'teach', 'slowly'], verbs: ['write', 'teach'], q: 'Pilih SEMUA kata kerja (verb):' },
+  { words: ['play', 'smart', 'chair', 'think', 'yellow'], verbs: ['play', 'think'], q: 'Pilih SEMUA kata kerja (verb):' },
+];
+let lat1Selected = {}, lat1Done = {};
+function initLat1() {
+  const wrap = document.getElementById('lat1-wrap');
+  wrap.innerHTML = '';
+  lat1Questions.forEach((q, qi) => {
+    lat1Selected[qi] = new Set();
+    let html = '<div style="margin-bottom:18px;padding:14px;background:var(--warm);border-radius:var(--r-sm)">';
+    html += '<p style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--brown)">' + (qi+1) + '. ' + q.q + '</p>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px" id="l1w-' + qi + '">';
+    q.words.forEach(w => {
+      html += '<button class="word-chip" id="l1-' + qi + '-' + w + '" onclick="toggleLat1(' + qi + ',\'' + w + '\')">' + w + '</button>';
+    });
+    html += '</div>';
+    html += '<button onclick="checkLat1(' + qi + ')" style="background:var(--orange);color:white;border:none;border-radius:var(--r-sm);padding:8px 16px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12px;font-weight:700;cursor:pointer" id="l1btn-' + qi + '">Cek Jawaban</button>';
+    html += '<div id="l1fb-' + qi + '" style="margin-top:8px;font-size:13px"></div>';
+    html += '</div>';
+    wrap.innerHTML += html;
+  });
+}
+function toggleLat1(qi, w) {
+  if (lat1Done[qi]) return;
+  const btn = document.getElementById('l1-' + qi + '-' + w);
+  if (lat1Selected[qi].has(w)) { lat1Selected[qi].delete(w); btn.style.background = 'var(--brown)'; }
+  else { lat1Selected[qi].add(w); btn.style.background = 'var(--orange)'; }
+}
+function checkLat1(qi) {
+  lat1Done[qi] = true;
+  const q = lat1Questions[qi];
+  const sel = lat1Selected[qi];
+  const correct = q.verbs.every(v => sel.has(v)) && [...sel].every(v => q.verbs.includes(v));
+  q.words.forEach(w => {
+    const btn = document.getElementById('l1-' + qi + '-' + w);
+    btn.disabled = true;
+    if (q.verbs.includes(w)) btn.style.background = 'var(--green)';
+    else if (sel.has(w)) btn.style.background = 'var(--red)';
+    else btn.style.background = '#999';
+  });
+  const fb = document.getElementById('l1fb-' + qi);
+  fb.innerHTML = correct ? '<span style="color:var(--green);font-weight:700">✓ Benar! ' + q.verbs.join(' dan ') + ' adalah verb.</span>' : '<span style="color:var(--red);font-weight:700">✗ Verb yang benar: ' + q.verbs.join(' dan ') + '</span>';
+  document.getElementById('l1btn-' + qi).style.display = 'none';
+}
+
+// ── LATIHAN 2: Isi Bentuk Verb ──
+const lat2Questions = [
+  { prompt: 'Tulis bentuk V2 (past) dari:', verb: 'go', answer: 'went', hint: 'Ini irregular verb!' },
+  { prompt: 'Tulis bentuk V-ing dari:', verb: 'write', answer: 'writing', hint: 'Hapus "e" lalu tambah -ing' },
+  { prompt: 'Tulis bentuk V1+s untuk he/she/it dari:', verb: 'study', answer: 'studies', hint: 'Ganti -y menjadi -ies' },
+  { prompt: 'Tulis bentuk V2 dari:', verb: 'play', answer: 'played', hint: 'Ini regular verb, tambah -ed' },
+  { prompt: 'Tulis bentuk V3 (past participle) dari:', verb: 'eat', answer: 'eaten', hint: 'Ini irregular verb!' },
+];
+function initLat2() {
+  const wrap = document.getElementById('lat2-wrap');
+  wrap.innerHTML = '';
+  lat2Questions.forEach((q, i) => {
+    wrap.innerHTML += `
+      <div style="margin-bottom:14px;padding:14px;background:var(--warm);border-radius:var(--r-sm)">
+        <p style="font-size:13px;color:var(--brown2);margin-bottom:4px">${i+1}. ${q.prompt}</p>
+        <p style="font-size:18px;font-weight:800;color:var(--brown);margin-bottom:8px">"${q.verb}"</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input class="fill-input" id="l2in-${i}" placeholder="Tulis jawabanmu..." style="max-width:200px;margin:0">
+          <button class="check-btn" onclick="checkLat2(${i})">Cek ✓</button>
+          <span id="l2fb-${i}" style="font-size:13px;font-weight:700"></span>
+        </div>
+        <div style="font-size:11px;color:var(--brown2);margin-top:6px">💡 Petunjuk: ${q.hint}</div>
+      </div>`;
+  });
+}
+function checkLat2(i) {
+  const inp = document.getElementById('l2in-' + i);
+  const fb = document.getElementById('l2fb-' + i);
+  const val = inp.value.trim().toLowerCase();
+  if (val === lat2Questions[i].answer) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.innerHTML = '<span style="color:var(--green)">✓ Benar!</span>';
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.innerHTML = '<span style="color:var(--red)">✗ Jawaban: <strong>' + lat2Questions[i].answer + '</strong></span>';
+  }
+}
+
+// ── LATIHAN 3: Matching ──
+const matchPairs = [
+  {v1:'go', v2:'went'}, {v1:'eat', v2:'ate'}, {v1:'write', v2:'wrote'},
+  {v1:'see', v2:'saw'}, {v1:'take', v2:'took'}, {v1:'give', v2:'gave'}
+];
+let matchState = { selectedLeft: null, matched: new Set(), score: 0 };
+function initMatch() {
+  matchState = { selectedLeft: null, matched: new Set(), score: 0 };
+  const left = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+  left.innerHTML = ''; right.innerHTML = '';
+  const shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+  matchPairs.forEach((p, i) => {
+    left.innerHTML += `<div class="match-item" id="ml-${i}" onclick="selectLeft(${i})">${p.v1}</div>`;
+  });
+  shuffledRight.forEach((p, i) => {
+    right.innerHTML += `<div class="match-item" id="mr-${p.v2}" onclick="selectRight('${p.v2}')">${p.v2}</div>`;
+  });
+  document.getElementById('match-feedback').textContent = '';
+  document.getElementById('match-score-display').textContent = '';
+}
+function selectLeft(i) {
+  if (matchState.matched.has(i)) return;
+  document.querySelectorAll('#match-left .match-item').forEach(el => el.classList.remove('selected'));
+  document.getElementById('ml-' + i).classList.add('selected');
+  matchState.selectedLeft = i;
+}
+function selectRight(v2) {
+  if (matchState.selectedLeft === null) { document.getElementById('match-feedback').innerHTML = '<span style="color:var(--orange)">Pilih dulu V1 di kiri!</span>'; return; }
+  const leftIdx = matchState.selectedLeft;
+  const correct = matchPairs[leftIdx].v2 === v2;
+  if (correct) {
+    matchState.matched.add(leftIdx);
+    matchState.score++;
+    document.getElementById('ml-' + leftIdx).classList.remove('selected');
+    document.getElementById('ml-' + leftIdx).classList.add('matched');
+    document.getElementById('mr-' + v2).classList.add('matched');
+    document.getElementById('match-feedback').innerHTML = '<span style="color:var(--green)">✓ Benar! ' + matchPairs[leftIdx].v1 + ' → ' + v2 + '</span>';
+    if (matchState.matched.size === matchPairs.length) {
+      document.getElementById('match-score-display').innerHTML = '<strong style="color:var(--green)">🎉 Sempurna! 6/6 benar!</strong>';
+    }
+  } else {
+    document.getElementById('ml-' + leftIdx).classList.remove('selected');
+    document.getElementById('ml-' + leftIdx).classList.add('wrong-match');
+    document.getElementById('mr-' + v2).classList.add('wrong-match');
+    setTimeout(() => {
+      document.getElementById('ml-' + leftIdx).classList.remove('wrong-match');
+      document.getElementById('mr-' + v2).classList.remove('wrong-match');
+    }, 600);
+    document.getElementById('match-feedback').innerHTML = '<span style="color:var(--red)">✗ Salah! Coba lagi.</span>';
+  }
+  matchState.selectedLeft = null;
+}
+function resetMatch() { initMatch(); }
+
+// ── LATIHAN 4 ──
+const lat4Questions = [
+  { s: 'She ___ to school every morning.', opts: ['go','goes','going','went'], correct: 1, exp: '"She" = 3rd person singular → goes (tambah -es)' },
+  { s: 'They ___ basketball yesterday.', opts: ['play','plays','played','playing'], correct: 2, exp: '"Yesterday" = past tense → played (regular, tambah -ed)' },
+  { s: 'I can ___ English well.', opts: ['speak','speaks','spoke','speaking'], correct: 0, exp: 'Setelah modal (can), gunakan base form → speak' },
+  { s: 'He ___ already eaten his lunch.', opts: ['is','was','has','have'], correct: 2, exp: '"He" + already = present perfect → has (auxiliary verb)' },
+  { s: 'We ___ very happy about the result.', opts: ['is','am','are','were'], correct: 2, exp: '"We" menggunakan linking verb → are' },
+];
+let lat4State = { idx: 0, score: 0 };
+function initLat4() {
+  lat4State = { idx: 0, score: 0 };
+  renderLat4();
+}
+function renderLat4() {
+  const wrap = document.getElementById('lat4-wrap');
+  if (lat4State.idx >= lat4Questions.length) {
+    wrap.innerHTML = `<div class="result-box"><span class="rt">🎉</span><h3>Latihan 4 Selesai!</h3><p>Skor kamu: <strong>${lat4State.score}/${lat4Questions.length}</strong></p><button class="retry-btn" onclick="initLat4()">🔄 Ulangi</button></div>`;
+    return;
+  }
+  const q = lat4Questions[lat4State.idx];
+  wrap.innerHTML = `
+    <div class="quiz-progress">
+      <div class="qp-bar"><div class="qp-fill" style="width:${(lat4State.idx/lat4Questions.length*100)}%"></div></div>
+      <div class="qp-label">${lat4State.idx+1}/${lat4Questions.length}</div>
+    </div>
+    <div class="quiz-q">${q.s.replace('___', '<span style="color:var(--orange);border-bottom:2px solid var(--orange);padding:0 4px">___</span>')}</div>
+    <div class="quiz-opts" id="l4opts"></div>
+    <div class="quiz-feedback" id="l4fb"></div>
+    <button class="quiz-next" id="l4next" onclick="nextLat4()">Soal Berikutnya →</button>`;
+  const optsEl = document.getElementById('l4opts');
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = o;
+    btn.onclick = () => checkLat4(i);
+    optsEl.appendChild(btn);
+  });
+}
+function checkLat4(i) {
+  const q = lat4Questions[lat4State.idx];
+  document.querySelectorAll('#l4opts .quiz-opt').forEach(b => b.disabled = true);
+  document.querySelectorAll('#l4opts .quiz-opt')[q.correct].classList.add('correct');
+  const fb = document.getElementById('l4fb');
+  if (i === q.correct) {
+    lat4State.score++;
+    document.querySelectorAll('#l4opts .quiz-opt')[i].classList.add('correct');
+    fb.className = 'quiz-feedback show ok';
+    fb.innerHTML = '✓ <strong>Benar!</strong> ' + q.exp;
+  } else {
+    document.querySelectorAll('#l4opts .quiz-opt')[i].classList.add('wrong');
+    fb.className = 'quiz-feedback show bad';
+    fb.innerHTML = '✗ <strong>Kurang tepat.</strong> ' + q.exp;
+  }
+  document.getElementById('l4next').className = 'quiz-next show';
+}
+function nextLat4() { lat4State.idx++; renderLat4(); }
+
+// ── EVALUASI: 25 Soal ──
+const evalQuestions = [
+  {q:'Which of the following is a VERB?', opts:['beautiful','quickly','run','table'], correct:2, exp:'Run adalah kata kerja (action verb)'},
+  {q:'She ___ English every day.', opts:['study','studies','studied','studying'], correct:1, exp:'She = 3rd person singular → studies'},
+  {q:'What is the V2 (past tense) of "go"?', opts:['goed','gone','went','goes'], correct:2, exp:'Go adalah irregular verb → went'},
+  {q:'Which verb is a LINKING VERB?', opts:['run','jump','is','eat'], correct:2, exp:'"Is" adalah linking verb (to be)'},
+  {q:'They ___ football last Sunday.', opts:['play','plays','played','playing'], correct:2, exp:'Last Sunday = past tense → played'},
+  {q:'What is the V-ing form of "write"?', opts:['writeing','writing','written','writed'], correct:1, exp:'Write → hapus e → writing'},
+  {q:'"Can" is an example of...', opts:['action verb','linking verb','modal verb','regular verb'], correct:2, exp:'Can adalah modal verb yang menyatakan kemampuan'},
+  {q:'He ___ breakfast at 7 AM every morning.', opts:['have','has','had','having'], correct:1, exp:'He = 3rd person singular → has'},
+  {q:'What is the V3 (past participle) of "eat"?', opts:['eated','ate','eaten','eating'], correct:2, exp:'Eat → ate → eaten (irregular)'},
+  {q:'Which is a REGULAR verb?', opts:['go','buy','play','sing'], correct:2, exp:'Play adalah regular verb → played → played'},
+  {q:'I ___ my homework yesterday.', opts:['finish','finishes','finished','finishing'], correct:2, exp:'Yesterday = past → finished (regular)'},
+  {q:'"Run, Jump, Swim" are examples of...', opts:['linking verbs','action verbs','modal verbs','auxiliary verbs'], correct:1, exp:'Ketiganya adalah action verb (kata kerja tindakan)'},
+  {q:'She can ___ very fast.', opts:['runs','ran','run','running'], correct:2, exp:'Setelah modal (can) → base form → run'},
+  {q:'What is the correct V1+s form of "watch"?', opts:['watchs','watchies','watched','watches'], correct:3, exp:'Berakhiran -ch → tambah -es → watches'},
+  {q:'We ___ at home right now.', opts:['is','am','are','was'], correct:2, exp:'We → linking verb → are'},
+  {q:'Which sentence uses verb CORRECTLY?', opts:['She go to school.','He eat rice.','They plays game.','I run every day.'], correct:3, exp:'"I" + base form → I run every day. ✓'},
+  {q:'What is the V2 of "write"?', opts:['writed','written','wrote','writing'], correct:2, exp:'Write → wrote → written (irregular)'},
+  {q:'"Do, Does, Did" are types of...', opts:['modal verbs','linking verbs','auxiliary verbs','action verbs'], correct:2, exp:'Do/Does/Did adalah auxiliary verb (kata kerja bantu)'},
+  {q:'The correct form: "She ___ to music now."', opts:['listen','listens','listened','listening'], correct:3, exp:'Now = sedang terjadi → present continuous → listening'},
+  {q:'What is V3 of "go"?', opts:['went','goes','gone','going'], correct:2, exp:'Go → went → gone'},
+  {q:'Which is an IRREGULAR verb?', opts:['walk','play','talk','buy'], correct:3, exp:'Buy → bought → bought (irregular)'},
+  {q:'He ___ not like vegetables.', opts:['is','do','does','did'], correct:2, exp:'He + negative → does not'},
+  {q:'I have ___ three books today.', opts:['read','reads','reading','readed'], correct:0, exp:'Have + V3 (present perfect) → read (V3 of read = read)'},
+  {q:'What type of verb is "smell" in: "The food smells good"?', opts:['action verb','linking verb','modal verb','auxiliary verb'], correct:1, exp:'Smells menghubungkan subjek (food) dengan deskripsi (good) = linking verb'},
+  {q:'The CORRECT past tense of "study" is...', opts:['studyed','studied','studed','studyied'], correct:1, exp:'Konsonan + y → ganti y dengan -ied → studied'},
+];
+
+let evalState = { idx: 0, score: 0, done: false };
+function initEval() {
+  evalState = { idx: 0, score: 0, done: false };
+  renderEval();
+}
+function renderEval() {
+  const container = document.getElementById('quiz-body');
+  if (evalState.idx >= evalQuestions.length) {
+    const pct = Math.round(evalState.score / evalQuestions.length * 100);
+    const trophy = pct >= 80 ? '🏆' : pct >= 60 ? '🎉' : '💪';
+    const msg = pct >= 80 ? 'Sangat Baik! Kamu menguasai materi verb!' : pct >= 60 ? 'Bagus! Terus semangat belajar!' : 'Jangan menyerah! Pelajari lagi materinya ya!';
+    const grade = pct >= 90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'E';
+    container.innerHTML = `
+      <div class="result-box">
+        <span class="rt">${trophy}</span>
+        <h3>Evaluasi Selesai!</h3>
+        <p>${msg}</p>
+        <div class="result-stats">
+          <div class="rs"><span class="rs-val">${evalState.score * 4}</span><span class="rs-lbl">Nilai Akhir</span></div>
+          <div class="rs"><span class="rs-val">${evalState.score}/25</span><span class="rs-lbl">Benar</span></div>
+          <div class="rs"><span class="rs-val">${grade}</span><span class="rs-lbl">Grade</span></div>
+        </div>
+        <button class="retry-btn" onclick="initEval()">🔄 Kerjakan Ulang</button>
+      </div>`;
+    return;
+  }
+  const q = evalQuestions[evalState.idx];
+  document.getElementById('q-num').textContent = evalState.idx + 1;
+  document.getElementById('score-live').textContent = evalState.score * 4;
+  document.getElementById('qp-fill').style.width = (evalState.idx / evalQuestions.length * 100) + '%';
+  container.innerHTML = `
+    <div class="quiz-q">${evalState.idx + 1}. ${q.q}</div>
+    <div class="quiz-opts" id="eval-opts"></div>
+    <div class="quiz-feedback" id="eval-fb"></div>
+    <button class="quiz-next" id="eval-next" onclick="nextEval()">Soal Berikutnya →</button>`;
+  const optsEl = document.getElementById('eval-opts');
+  const labels = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = '<strong>' + labels[i] + '.</strong> ' + o;
+    btn.onclick = () => checkEval(i);
+    optsEl.appendChild(btn);
+  });
+}
+function checkEval(i) {
+  const q = evalQuestions[evalState.idx];
+  document.querySelectorAll('#eval-opts .quiz-opt').forEach(b => b.disabled = true);
+  document.querySelectorAll('#eval-opts .quiz-opt')[q.correct].classList.add('correct');
+  const fb = document.getElementById('eval-fb');
+  if (i === q.correct) {
+    evalState.score++;
+    document.getElementById('score-live').textContent = evalState.score * 4;
+    document.querySelectorAll('#eval-opts .quiz-opt')[i].classList.add('correct');
+    fb.className = 'quiz-feedback show ok';
+    fb.innerHTML = '✓ <strong>Benar! (+4 poin)</strong> ' + q.exp;
+  } else {
+    document.querySelectorAll('#eval-opts .quiz-opt')[i].classList.add('wrong');
+    fb.className = 'quiz-feedback show bad';
+    fb.innerHTML = '✗ <strong>Kurang tepat.</strong> ' + q.exp;
+  }
+  document.getElementById('eval-next').className = 'quiz-next show';
+}
+function nextEval() { evalState.idx++; renderEval(); }
+
+// ── INIT ──
+initLat1(); initLat2(); initMatch(); initLat4(); initEval();
+</script>
+</body>
+</html>
